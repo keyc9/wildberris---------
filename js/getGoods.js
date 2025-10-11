@@ -2,11 +2,12 @@ const getGoods = () => {
   // fetch("https://willberries-4801d-default-rtdb.firebaseio.com/db.json")
 
   const links = document.querySelectorAll(".navigation-link");
+  const showMoreBtn = document.querySelector(".more");
 
   const renderGoods = (goods) => {
     const goodsContainer = document.querySelector(".long-goods-list");
 
-    goodsContainer.innerHTML = '';
+    goodsContainer.innerHTML = "";
 
     goods.forEach((good) => {
       const goodBlock = document.createElement("div");
@@ -15,7 +16,7 @@ const getGoods = () => {
 
       goodBlock.innerHTML = `
             <div class="goods-card">
-				<span class="label ${good.label? null : 'd-none'}">${good.label}</span>
+				<span class="label ${good.label ? null : "d-none"}">${good.label}</span>
 				<img src="db/${good.img}" alt="${good.name}" class="goods-image">
 				<h3 class="goods-title">${good.name}</h3>
 				<p class="goods-description">${good.description}</p>
@@ -25,7 +26,7 @@ const getGoods = () => {
 			</div>
         `;
 
-        goodsContainer.append(goodBlock)
+      goodsContainer.append(goodBlock);
     });
   };
 
@@ -37,10 +38,6 @@ const getGoods = () => {
           ? data.filter((item) => item[category] === value)
           : data;
         localStorage.setItem("data", JSON.stringify(array));
-
-        // localStorage.setItem('data', JSON.stringify(array))
-        // const goods = JSON.parse(localStorage.getItem('data'))
-        // console.log(goods);
 
         if (window.location.pathname !== "/goods.html") {
           window.location.href = "/goods.html";
@@ -65,6 +62,13 @@ const getGoods = () => {
   ) {
     renderGoods(JSON.parse(localStorage.getItem("data")));
   }
+
+  if (showMoreBtn) {
+    showMoreBtn.addEventListener("click", (e) => {
+      e.preventDefault;
+      getData();
+    });
+  } 
 
   //   localStorage.setItem('goods', JSON.stringify([1,2,3,4]))
   //   const goods = JSON.parse(localStorage.getItem('goods'))
